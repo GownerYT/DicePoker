@@ -19,7 +19,7 @@ export function showTitle() {
         line + "  " + (whiteTitle[i] || "") + "  " + (redDice[i] || "")
     ).join("\n");
 
-    console.log(output);
+    console.log(output + "\n");
 
 
 }
