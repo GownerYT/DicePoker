@@ -2,6 +2,7 @@ import {diceRoll} from "./diceRoll.js";
 import {renderDice} from "../UI/renderDice.js";
 import chalk from "chalk";
 import { select, checkbox } from "@inquirer/prompts";
+import { getResult } from "./getResult.js";
 
 function printDice(roll, dice) {
     for (let i = 0; i < dice[0].length; i++) {
@@ -45,8 +46,18 @@ async function pickReRoll() {
     return diceToRoll;
 }
 
+function reRoll(playerDice, diceToReRoll) {
+    for(let i = 0; i < diceToReRoll.length; i++){
+        const index = diceToReRoll[i] - 1;
+
+        playerDice[index] = Math.floor(Math.random() * 6) + 1;
+    }
+
+    return playerDice;
+}
+
 export async function game() {
-    const playerRoll = diceRoll();
+    let playerRoll = diceRoll();
     const enemyRoll = diceRoll();
     const dice = renderDice();
 
@@ -63,9 +74,21 @@ export async function game() {
     switch(reRollChoice){
         case "yes":
             const chosenReRoll = await pickReRoll();
+            playerRoll = reRoll(playerRoll, chosenReRoll);
+
+            console.log(chalk.blue("Player dice:"));
+            printDice(playerRoll, dice);
+
+            console.log(chalk.red("\nEnemy dice:"));
+            printDice(enemyRoll, dice);
             break;
         case "no":
             break;
     }
+
+    //get result of poker rolls between player and enemy
+    getResult(enemyRoll, playerRoll);
+    console.log();
+
 
 }
