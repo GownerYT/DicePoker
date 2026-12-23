@@ -1,6 +1,6 @@
 import { showTitle } from "./UI/printTitle.js";
 import { mainMenu } from "./Logic/mainMenu.js";
-import { select } from "@inquirer/prompts";
+import { game } from "./Logic/game.js";
 import chalk from "chalk";
 
 async function main(){
@@ -14,8 +14,8 @@ async function main(){
 
         switch (mainOption) {
             case "play": 
-                console.log("Playing game");
-                break mainLoop;
+                await game();
+                break;
             case "exit":
                 console.log(chalk.gray("Exiting..."));
                 break mainLoop;
